@@ -18,7 +18,9 @@ Releases through 13.60.0 are described on the
 [GitHub Releases](https://github.com/photostructure/exiftool-vendored.exe/releases)
 page.
 
-## [Unreleased (13.65.0)]
+## [Unreleased]
+
+## [13.65.0] - 2026-12-04
 
 - 📦 Updated ExifTool to [13.65](https://exiftool.org/history.html#v13.65).
 
@@ -34,6 +36,7 @@ page.
 
 - 📦 Updated ExifTool to [13.61](https://exiftool.org/history.html#v13.61).
 
+[13.65.0]: https://github.com/photostructure/exiftool-vendored.exe/releases/tag/13.65.0
 [13.64.0]: https://github.com/photostructure/exiftool-vendored.exe/releases/tag/13.64.0
 [13.63.0]: https://github.com/photostructure/exiftool-vendored.exe/releases/tag/13.63.0
 [13.61.0]: https://github.com/photostructure/exiftool-vendored.exe/releases/tag/13.61.0
