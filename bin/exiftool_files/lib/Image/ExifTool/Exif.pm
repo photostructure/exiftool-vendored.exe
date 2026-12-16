@@ -57,7 +57,7 @@ use vars qw($VERSION $AUTOLOAD @formatSize @formatName %formatNumber %intFormat
 use Image::ExifTool qw(:DataAccess :Utils);
 use Image::ExifTool::MakerNotes;
 
-$VERSION = '4.67';
+$VERSION = '4.68';
 
 sub ProcessExif($$$);
 sub WriteExif($$$);
@@ -2421,6 +2421,7 @@ my %ind = (
             4 => 'Multi-spot',
             5 => 'Multi-segment',
             6 => 'Partial',
+            # 254 - Hasselblad 'Center Spot'
             255 => 'Other',
         },
     },
@@ -3222,7 +3223,7 @@ my %ind = (
             0x05 => 'Black & White',
             0x09 => '16-bit BGR555',
             0x0a => '16-bit BGR565',
-            0x13 => '32-bit BGR101010',
+            # 0x13 => '32-bit BGR101010', (duplicate UUID in spec)
             0x3d => '32-bit RGBE',
         },
     },
@@ -5166,23 +5167,6 @@ my %subSecConv = (
                     last unless defined $$self{VALUE}{$$val{3}};
                 }
             }
-            @grps = $self->GetGroup($$val{0});
-            my $image = $self->ExtractBinary($val[0], $val[1], 'PreviewJXL');
-            unless ($image =~ /^(Binary data|\xff\x0a|\0\0\0\x0cJXL \x0d\x0a......ftypjxl )/s) {
-                $self->Warn("$tag is not a valid JXL image",1);
-                return undef;
-            }
-            return \$image;
-        },
-    },
-    EmbeddedJXL => {
-        Groups => { 0 => 'EXIF', 1 => 'SubIFD', 2 => 'Preview' },
-        Require => {
-            0 => 'EmbeddedJXLStart',
-            1 => 'EmbeddedJXLLength',
-        },
-        # retrieve all other JXL images
-        RawConv => q{
             @grps = $self->GetGroup($$val{0});
             my $image = $self->ExtractBinary($val[0], $val[1], 'PreviewJXL');
             unless ($image =~ /^(Binary data|\xff\x0a|\0\0\0\x0cJXL \x0d\x0a......ftypjxl )/s) {

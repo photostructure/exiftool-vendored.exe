@@ -31,7 +31,7 @@ use vars qw($VERSION);
 use Image::ExifTool qw(:DataAccess :Utils);
 use Image::ExifTool::Exif;
 
-$VERSION = '2.04';
+$VERSION = '2.06';
 
 sub ProcessFujiDir($$$);
 sub ProcessFaceRec($$$);
@@ -891,6 +891,13 @@ my %faceCategories = (
     0x144c => { Name => 'WBBlue',     Writable => 'int16u' },
 
     0x144d => { Name => 'RollAngle',  Writable => 'rational64s' }, #forum14319
+    # 0x1450 - int32u - seen 0x00002000 when Area Optimal D Range is on (github535)
+    # 0x1457 - int16u - seen 0x2000 when Area Optimal D Range is on (github535)
+    0x1459 => { #github534
+        Name => 'IQPriorityNoiseReduction',
+        Writable => 'int8u',
+        PrintConv => { 0 => 'Off', 1 => 'On' },
+    },
     0x3803 => { #forum10037
         Name => 'VideoRecordingMode',
         Groups => { 2 => 'Video' },
@@ -1862,9 +1869,9 @@ sub WriteRAF($$)
         RAF     => File::RandomAccess->new(\$jpeg),
         OutFile => \$outJpeg,
     );
-    $$et{FILE_TYPE} = 'JPEG';
+    $$et{FILE_TYPE} = $$et{PATH}[0] = 'JPEG';
     my $success = $et->WriteJPEG(\%jpegInfo);
-    $$et{FILE_TYPE} = 'RAF';
+    $$et{FILE_TYPE} = $$et{PATH}[0] = 'RAF';
     unless ($success and $outJpeg) {
         $et->Error("Invalid RAF format");
         return 1;
